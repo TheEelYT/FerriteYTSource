@@ -1,6 +1,6 @@
 # Stevebot integration
 
-Enable the local FerriteYTSource 0.1.0 development crate behind a bot feature. Use the same FerritePlayer 0.3.0 development checkout for the bot, Songbird adapter and source dependency. Forward the source crate's `webm` or `aac` features when needed. Keep the source and its configuration optional so existing file and HTTP commands continue to work.
+Enable FerriteYTSource 0.2.0 behind a bot feature. Use the same FerritePlayer `v0.3.0` checkout for the bot, Songbird adapter and source dependency. Forward the source crate's `webm` or `aac` features when needed. Keep the source and its configuration optional so existing file and HTTP commands continue to work.
 
 ```toml
 [features]

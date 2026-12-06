@@ -4,7 +4,7 @@ The automated tests use generated media and an isolated loopback proxy. The live
 
 ## Prepare the Windows build
 
-Run from the FerriteYTSource checkout in a fresh PowerShell session. Verify that the sibling FerritePlayer checkout has the `webm` and `aac` features before running the all-feature checks.
+Run from the FerriteYTSource checkout in a fresh PowerShell session. Check out FerritePlayer `v0.3.0` in the sibling directory before running the all-feature checks.
 
 ```powershell
 rustc --version
@@ -24,14 +24,15 @@ $video = Read-Host 'Authorized YouTube watch URL'
 | SRC-02 | Invalid and unavailable inputs | Run metadata with a shortened URL containing an invalid ID, an unrelated HTTPS URL and an unavailable video. Expect invalid input, unrecognized input and a no-match/denial outcome respectively. | Pending | |
 | SEARCH-01 | Ordinary video search | Run `search` with plain text and the same text prefixed by `ytsearch:`. Expect up to five video links with display metadata. Expect unsupported operation for `ytmsearch:` and an input error for an empty ordinary query. | Live plain query and mock prefixed search passed. | Pagination is pending. |
 | LIST-01 | Bounded playlist loading | Run `playlist` with a public playlist ID or URL and a track limit. Verify the title, original order, unavailable count, and remaining-entries flag. Explicitly load a watch link containing `list=` and verify its selected video ID. | Live and fixture checks passed. | The live requests returned bounded batches of 3 and 105 tracks. |
-| PLAY-01 | Native YouTube playback | Run `formats` and `playback` for a test video. Expect WebM/Opus or MP4/AAC-LC availability and a positive decoded PCM sample count. Listen through the application output adapter and check duration, pitch, stereo positioning, and audible distortion. | WebM and AAC decode passed. Listening pending. | AAC passed after FerritePlayer switched decoders. |
+| PLAY-01 | Native YouTube playback | Run `formats` and `playback` for a test video. Expect WebM/Opus or MP4/AAC-LC availability and a positive decoded PCM sample count. Listen through the application output adapter and check duration, pitch, stereo positioning, and audible distortion. | WebM and AAC decode passed. The owner passed Discord listening checks for both codecs on MX Linux. | AAC passed after FerritePlayer switched decoders. |
 | PLAY-03 | Catalog fixture | Run `catalog` with an HTTPS WAV, WebM/Opus or MP4/AAC-LC rendition and the matching feature flags. Expect a positive decoded PCM sample count and completion. | Pending | |
 | PLAY-02 | Timestamps and terminal state | Try a watch URL with `&t=30s` in playback mode. Expect a seeking-unsupported error. Play an unoffset rendition to completion and check that the output ends at the expected point. | Pending | |
 | PROXY-01 | Explicit Tinyproxy | Set `FERRITE_YT_PROXY` to the proxy URL and run both metadata and playback. Confirm a CONNECT to the validated public address in the proxy log for each. | Metadata and WebM decode passed. | Proxy log review pending. |
 | PROXY-02 | Environment and direct routing | Set both proxy environment variables and choose environment mode. Expect the same CONNECT behavior. Repeat with a matching `NO_PROXY` rule and expect a routing error. On a host with direct egress, choose direct mode and expect no CONNECT through Tinyproxy. | Pending | |
 | ERR-01 | Proxy refusal and media errors | Point the example at a known closed proxy port. Expect a proxy error without direct retry. For an authorized fixture whose server can return a deliberate 403, 429 or truncated response, expect an access-denied, rate-limited or playback read error. | Pending | |
 | RES-01 | Cancellation and repeated playback | Interrupt a slow authorized transfer with Ctrl+C. Expect cancellation and a closed tunnel. Reopen the test track repeatedly and confirm old connections disappear. Automated tests also cancel during CONNECT and during a stalled response. | Pending | |
-| BOT-01 | Stevebot integration | Follow the [Stevebot handoff](docs/STEVEBOT-INTEGRATION.md) in one consenting test guild. Check now-playing metadata, stereo output, pause/resume, stop, replacement, and playback after a failed request. | Pending | |
+| BOT-01 | SteveBot playlist playback | Follow the [SteveBot handoff](docs/STEVEBOT-INTEGRATION.md) and play a YouTube playlist in a test guild. | Discord playlist playback passed, as confirmed by the project owner. | |
+| BOT-02 | SteveBot playback controls | Check now-playing metadata, stereo output, pause/resume, stop, replacement, and playback after a failed request in a test guild. | Pending | |
 
 ### Resolve and play directly from YouTube
 
@@ -124,7 +125,7 @@ After refreshing the lockfile against the FerritePlayer checkout with `rusty_aac
 
 ## Automated checks
 
-Verified on Windows x64 with Rust 1.100 MSVC and the sibling FerritePlayer 0.3.0 development worktree containing `webm` and `aac`.
+Verified on Windows x64 with Rust 1.100 MSVC and clean sibling checkouts using [FerritePlayer commit `b5c96c0`](https://github.com/TheEelYT/FerritePlayer/commit/b5c96c0ff055c12f657ceca243959a13f6313bc1). The bundled Opus build used a short `CARGO_TARGET_DIR` to stay within MSBuild's path-length limits.
 
 | Check | Result |
 | --- | --- |

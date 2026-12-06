@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.2.0
+
+First GitHub release. Use the sibling FerritePlayer `v0.3.0` checkout for WebM/Opus and MP4/AAC-LC playback.
 
 - Added validated YouTube identifiers, separate track metadata and ordered client capabilities.
 - Added official Data API metadata and a catalog for authorized HTTPS media.

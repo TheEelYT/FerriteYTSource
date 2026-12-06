@@ -2,15 +2,20 @@
 
 FerriteYTSource is a native Rust YouTube source manager for [FerritePlayer](https://github.com/TheEelYT/FerritePlayer). Its ordered client architecture is based on [Lavalink Developers' youtube-source](https://github.com/lavalink-devs/youtube-source). FerritePlayer owns decoding and frame production. Applications provide the output device or transport.
 
-This is development work for 0.1.0. The native `InnerTube` client resolves video metadata and direct adaptive audio URLs using the visionOS profile by default. FerriteYTSource selects WebM/Opus or MP4/M4A AAC-LC and streams the selected rendition into FerritePlayer. The visionOS path decoded a live YouTube video through Tinyproxy on Windows. Listening checks are pending. The official Data API and a catalog of externally supplied media remain optional providers.
+Version 0.2.0 provides native video search, bounded playlist loading, and direct adaptive audio through InnerTube. The visionOS profile resolves video metadata and audio URLs. FerriteYTSource selects WebM/Opus or MP4/M4A AAC-LC and streams the selected rendition into FerritePlayer. The visionOS path passed live decoding through Tinyproxy on Windows, and the project owner confirmed Discord playlist playback in SteveBot. The official Data API and a catalog of externally supplied media remain optional providers.
 
 ## Build
 
-Keep FerriteYTSource and FerritePlayer as sibling checkouts. This crate uses the local FerritePlayer 0.3.0 development checkout. On Windows, use MSVC Rust and Visual Studio with Desktop development with C++. On Linux, install the OpenSSL development libraries, pkg-config and a C toolchain. On macOS, install Xcode Command Line Tools. CMake is additionally needed for the optional bundled Opus decoder. See the [compatibility matrix](docs/compatibility.md) for verified configurations.
+Clone both release tags into the same parent directory. On Windows, use MSVC Rust and Visual Studio with Desktop development with C++. On Linux, install the OpenSSL development libraries, pkg-config and a C toolchain. On macOS, install Xcode Command Line Tools. CMake is additionally needed for the optional bundled Opus decoder. See the [compatibility matrix](docs/compatibility.md) for verified configurations.
 
 ```powershell
+git clone --branch v0.3.0 --depth 1 https://github.com/TheEelYT/FerritePlayer.git
+git clone --branch v0.2.0 --depth 1 https://github.com/TheEelYT/FerriteYTSource.git
+Set-Location FerriteYTSource
 cargo build --workspace --locked
 ```
+
+For deeply nested Windows checkouts, set `CARGO_TARGET_DIR` to a short writable path when building bundled Opus. This keeps MSBuild's generated tracking files within its path-length limits.
 
 An application with both checkouts available can add the source as a path dependency:
 
@@ -20,7 +25,7 @@ ferrite-yt-source = { path = "../FerriteYTSource" }
 ferrite-player = { path = "../FerritePlayer/crates/ferrite-player" }
 ```
 
-Disable the source crate's default features to use its metadata and async media APIs independently of FerritePlayer.
+Disable the source crate's default features to use its metadata and async media APIs independently of playback. The sibling checkout remains part of Cargo dependency resolution.
 Enable `webm` for WebM/Opus, `aac` for MP4/M4A AAC-LC, or `opus` for Ogg/Opus. The sibling checkout must expose the corresponding FerritePlayer features.
 
 ## Resolve and play

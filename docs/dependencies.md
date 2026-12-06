@@ -2,7 +2,7 @@
 
 | Dependency | Rationale | License selection |
 | --- | --- | --- |
-| FerritePlayer 0.3.0 development | Optional engine registration and decoding | Apache-2.0 |
+| FerritePlayer 0.3.0 | Optional engine registration and decoding | Apache-2.0 |
 | Tokio, Tokio Util | Operations, timeouts, channels and cancellation | MIT |
 | Tokio Native TLS, Native TLS | System roots and verified TLS for origins and HTTPS proxies | MIT, and MIT or Apache-2.0 respectively |
 | Hyper, Hyper Util, HTTP Body Util, Bytes | Async HTTP/1 framing, CONNECT and bounded byte reads | MIT |

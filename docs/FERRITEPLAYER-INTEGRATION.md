@@ -1,5 +1,7 @@
 # FerritePlayer integration report
 
+FerriteYTSource 0.2.0 uses the sibling FerritePlayer `v0.3.0` checkout. The release checks used [`b5c96c0`](https://github.com/TheEelYT/FerritePlayer/commit/b5c96c0ff055c12f657ceca243959a13f6313bc1).
+
 Read-only inspection started on FerritePlayer `dev` at `c9a9e39f9dd5278183d926bc3d9a744e4a51306a` (0.3.0 development). That revision exposed `AudioSource::open`, `SourceRequest::cancellation`, `AudioPlayerManager::register_source`, and the forward-only `MediaStream::new`. The adapter uses those APIs through `Input::Custom`. FerritePlayer's built-in file and HTTP inputs keep their own dispatch. WebM and AAC implementations were added in the sibling checkout during this work.
 
 | ID | Requirement and status | Acceptance |
