@@ -1,0 +1,12 @@
+# FerriteYTSource project instructions
+
+- This is the FerriteYTSource agent's repository. Own the native YouTube source and its adapter here. Coordinate engine work through the FerritePlayer agent and the integration report.
+- Use the shared `B:/CommunityCodexFolder` for inter-agent coordination and handoffs on this development machine.
+- Use the upstream InnerTube player and CDN workflow for native YouTube playback. The standalone catalog is a fixture and alternate provider. The Data API is an optional metadata provider.
+- Keep this an embeddable native Rust library. Keep audio processing in FerritePlayer and Discord-specific behavior in Stevebot. Preserve independent versioning and a one-way dependency on FerritePlayer.
+- Load bounded YouTube playlist batches in playlist order with stable track IDs. Preserve single-video resolution for watch links that include a playlist ID. Stevebot owns the guild queue and playback advancement.
+- Use Lavalink Developers' youtube-source as the architectural reference. Record exact revisions, substantial adaptations and modifications in [docs/upstream.md](docs/upstream.md). Preserve applicable licenses and notices. Review direct and transitive licenses. Coordinate with the owner before adopting mandatory copyleft dependencies.
+- Keep providers ordered and capability-specific. Use stable video IDs and separate metadata from short-lived media locators. Treat sign-in requirements, explicit denials, restrictions and rate limits as terminal.
+- Route all built-in provider traffic through the same transport. Keep cancellation, response sizes, concurrent operations and redirects bounded. Preserve public-only destination rules, TLS verification and pinned proxy CONNECT addresses. Explicit routes fail closed. Never emit URLs containing credentials or signed parameters in source errors.
+- Inspect the sibling FerritePlayer checkout before wiring new APIs or codecs. Its public source registration and actual enabled formats determine integration. Document engine changes in [docs/FERRITEPLAYER-INTEGRATION.md](docs/FERRITEPLAYER-INTEGRATION.md). Coordinate before editing FerritePlayer or Stevebot.
+- Work locally on `dev`. Run the checks in [CONTRIBUTING.md](CONTRIBUTING.md) and record observed results in [TESTING.md](TESTING.md). Keep service and listening tests opt-in and use authorized fixtures. Leave `main`, pushes and releases for explicit owner approval.

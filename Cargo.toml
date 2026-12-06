@@ -1,0 +1,42 @@
+[package]
+name = "ferrite-yt-source"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+description = "A native Rust YouTube source manager for FerritePlayer"
+repository = "https://github.com/TheEelYT/FerriteYTSource"
+publish = false
+
+[features]
+default = ["player"]
+player = ["dep:ferrite-player"]
+opus = ["player", "ferrite-player/opus"]
+webm = ["opus", "ferrite-player/webm"]
+aac = ["player", "ferrite-player/aac"]
+
+[dependencies]
+base64 = "0.22"
+bytes = "1"
+ferrite-player = { path = "../FerritePlayer/crates/ferrite-player", version = "0.3.0", default-features = false, optional = true }
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+ipnet = "2"
+native-tls = "0.2"
+percent-encoding = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1.54", features = ["rt", "net", "sync", "time", "macros"] }
+tokio-native-tls = "0.3"
+tokio-util = "0.7"
+tracing = "0.1"
+url = "2.5"
+
+[dev-dependencies]
+tokio = { version = "1.54", features = ["io-util", "rt-multi-thread", "signal"] }
+
+[[example]]
+name = "play"
+required-features = ["player"]
